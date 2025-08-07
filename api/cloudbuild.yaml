@@ -1,0 +1,6 @@
+steps:
+  - id: "Build Docker Image: asia-northeast1-docker.pkg.dev/default-302511/cloud-run-source-deploy/cloud-run-docker-compose_api:latest"
+    name: "gcr.io/cloud-builders/docker"
+    args: ["buildx", "build", "-t", "asia-northeast1-docker.pkg.dev/default-302511/cloud-run-source-deploy/cloud-run-docker-compose_api:latest", "."]
+images:
+  - 'asia-northeast1-docker.pkg.dev/default-302511/cloud-run-source-deploy/cloud-run-docker-compose_api:latest'

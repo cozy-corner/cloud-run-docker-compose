@@ -1,0 +1,43 @@
+services:
+  # Frontend Web Service
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ENVIRONMENT=Production
+      - MESSAGE=Multi-container app with Docker Compose!
+      - API_URL=http://api:3000
+    depends_on:
+      - api
+      - redis
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Backend API Service
+  api:
+    build: ./api
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Redis Cache Service
+  redis:
+    image: redis:7-alpine
+    expose:
+      - "6379"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
