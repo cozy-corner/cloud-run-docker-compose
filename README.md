@@ -6,9 +6,21 @@
 
 3つのコンテナからなるマルチコンテナアプリ：
 
-- **Frontend** (Port 8080) - TypeScript/Express
-- **API** (Port 3000) - TypeScript/Express + Redis連携  
-- **Redis** (Port 6379) - キャッシュ・カウンター
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │   Backend API   │    │   Redis Cache   │
+│   (web)         │◄──►│   (api)         │◄──►│   (redis)       │
+│                 │    │                 │    │                 │
+│ TypeScript      │    │ TypeScript      │    │ redis:7-alpine  │
+│ Express         │    │ Express         │    │                 │
+│ Port: 8080      │    │ Port: 3000      │    │ Port: 6379      │
+│ (Dockerfile)    │    │ (api/Dockerfile)│    │ (Docker Hub)    │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+```
+
+- **Frontend (web)**: TypeScript/Express - ユーザーインターフェース
+- **API (api)**: TypeScript/Express - ビジネスロジックとRedis連携
+- **Redis (redis)**: キャッシュ・訪問カウンター
 
 ## ローカル実行
 
@@ -54,10 +66,16 @@ gcloud run services delete [servicename]
 ```
 ├── compose.yaml          # 3サービス定義
 ├── Dockerfile            # Frontend用
-├── src/index.ts          # Frontend
+├── package.json          # Frontend依存関係
+├── tsconfig.json         # TypeScript設定
+├── src/
+│   └── index.ts          # Frontend
 ├── api/
 │   ├── Dockerfile        # API用
-│   └── src/index.ts      # API
+│   ├── package.json      # API依存関係
+│   ├── tsconfig.json     # TypeScript設定
+│   └── src/
+│       └── index.ts      # API
 └── README.md
 ```
 
